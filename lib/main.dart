@@ -71,7 +71,7 @@ class _HomePageState extends State<HomePage> {
     ];
     return Scaffold(
       appBar: AppBar(
-        title: Row(children: [Container(width:34,height:34,decoration:BoxDecoration(color:blue,borderRadius:BorderRadius.circular(10)),child:const Icon(Icons.local_hospital,color:Colors.white,size:20)),const SizedBox(width:10),Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('PatientCare',style:TextStyle(fontSize:17,fontWeight:FontWeight.bold)),Text(pageTitle,style:const TextStyle(fontSize:11,color:Colors.blueGrey))])]),
+        title: Row(children: [Container(width:34,height:34,decoration:BoxDecoration(color:blue,borderRadius:BorderRadius.circular(10)),child:const Icon(Icons.local_hospital,color:Colors.white,size:20)),const SizedBox(width:10),Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('PatientCare',style:TextStyle(fontSize:17,fontWeight:FontWeight.bold)),Text(pageTitle,style:const TextStyle(fontSize:11,color:Colors.Colors.blueGrey))])]),
         actions: [PopupMenuButton<String>(initialValue:role,onSelected:(v)=>setState(()=>role=v),itemBuilder:(c)=>['Admin','Petugas Pendaftaran','Dokter','Pasien'].map((r)=>PopupMenuItem(value:r,child:Text(r))).toList(),child:Padding(padding:const EdgeInsets.symmetric(horizontal:12),child:Row(children:[const Icon(Icons.account_circle_outlined),const SizedBox(width:5),Text(role,style:const TextStyle(fontSize:12)),const Icon(Icons.arrow_drop_down)])))],
       ),
       body: SafeArea(child: pages[tab]),
@@ -90,13 +90,13 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget pad(Widget child)=>Padding(padding:const EdgeInsets.all(16),child:child);
-  Widget heading(String title,String subtitle,{Widget? action})=>Padding(padding:const EdgeInsets.fromLTRB(16,18,16,12),child:Row(crossAxisAlignment:CrossAxisAlignment.start,children:[Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(fontSize:22,fontWeight:FontWeight.bold,color:navy)),const SizedBox(height:3),Text(subtitle,style:const TextStyle(color:Colors.blueGrey,fontSize:12))])),if(action!=null) action]));
-  Widget stat(String title,String value,IconData icon,Color color)=>Card(child:Padding(padding:const EdgeInsets.all(14),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Icon(icon,color:color,size:23),const SizedBox(height:13),Text(value,style:const TextStyle(fontSize:25,fontWeight:FontWeight.bold,color:navy)),Text(title,style:const TextStyle(fontSize:11,color:Colors.blueGrey))])));
+  Widget heading(String title,String subtitle,{Widget? action})=>Padding(padding:const EdgeInsets.fromLTRB(16,18,16,12),child:Row(crossAxisAlignment:CrossAxisAlignment.start,children:[Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(fontSize:22,fontWeight:FontWeight.bold,color:navy)),const SizedBox(height:3),Text(subtitle,style:const TextStyle(color:Colors.Colors.blueGrey,fontSize:12))])),if(action!=null) action]));
+  Widget stat(String title,String value,IconData icon,Color color)=>Card(child:Padding(padding:const EdgeInsets.all(14),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Icon(icon,color:color,size:23),const SizedBox(height:13),Text(value,style:const TextStyle(fontSize:25,fontWeight:FontWeight.bold,color:navy)),Text(title,style:const TextStyle(fontSize:11,color:Colors.Colors.blueGrey))])));
   Widget dashboard()=>ListView(children:[
     Container(margin:const EdgeInsets.all(16),padding:const EdgeInsets.all(20),decoration:BoxDecoration(gradient:const LinearGradient(colors:[navy,blue]),borderRadius:BorderRadius.circular(17)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('Selamat datang di PatientCare',style:TextStyle(color:Colors.white,fontSize:19,fontWeight:FontWeight.bold)),const SizedBox(height:5),const Text('Sistem informasi pelayanan pasien rawat jalan.',style:TextStyle(color:Color(0xFFD9E7FF))),const SizedBox(height:16),FilledButton.tonalIcon(onPressed:()=>setState(()=>tab=2),icon:const Icon(Icons.add),label:const Text('Buat Pendaftaran'))])),
     Padding(padding:const EdgeInsets.symmetric(horizontal:12),child:GridView.count(crossAxisCount:2,shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),childAspectRatio:1.55,children:[stat('Total Pasien','${patients.length}',Icons.people,blue),stat('Kunjungan Hari Ini','${visits.where((v)=>v.date==today).length}',Icons.assignment,teal),stat('Antrean Menunggu','$waiting',Icons.hourglass_top,Colors.orange),stat('Poli Tersedia','${clinics.length}',Icons.local_hospital,blue)])),
     pad(Card(child:Padding(padding:const EdgeInsets.all(16),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[const Text('Pendaftaran Terbaru',style:TextStyle(fontWeight:FontWeight.bold,color:navy,fontSize:16)),const SizedBox(height:10),...visits.take(4).map((v)=>visitTile(v,compact:true))])))),
-    const Padding(padding:EdgeInsets.symmetric(horizontal:18),child:Text('Prototype akademik dengan data dummy. Bukan untuk pelayanan pasien sungguhan.',style:TextStyle(color:Colors.blueGrey,fontSize:11))),
+    const Padding(padding:EdgeInsets.symmetric(horizontal:18),child:Text('Prototype akademik dengan data dummy. Bukan untuk pelayanan pasien sungguhan.',style:TextStyle(color:Colors.Colors.blueGrey,fontSize:11))),
     const SizedBox(height:20)
   ]);
 
@@ -115,11 +115,41 @@ class _HomePageState extends State<HomePage> {
     Expanded(child:ListView(padding:const EdgeInsets.symmetric(horizontal:16),children:visits.map((v)=>visitTile(v)).toList()))
   ]);
 
-  Widget visitTile(Visit v,{bool compact=false})=>Card(margin:const EdgeInsets.only(bottom:9),child:Padding(padding:const EdgeInsets.all(13),child:Row(children:[Container(width:58,height:55,decoration:BoxDecoration(color:const Color(0xFFEAF1FF),borderRadius:BorderRadius.circular(11)),child:Center(child:Text(v.queue,style:const TextStyle(color:blue,fontWeight:FontWeight.bold,fontSize:15)))),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(v.patient,style:const TextStyle(fontWeight:FontWeight.bold)),Text('${v.clinic} • ${v.doctor}',style:const TextStyle(fontSize:11,color:Colors.blueGrey)),if(!compact)Text(v.date,style:const TextStyle(fontSize:11,color:Colors.blueGrey)),const SizedBox(height:4),statusChip(v.status)])),if(!compact&&role!='Pasien')PopupMenuButton<String>(onSelected:(s){setState(()=>v.status=s);},itemBuilder:(c)=>const [PopupMenuItem(value:'Terverifikasi',child:Text('Verifikasi kedatangan')),PopupMenuItem(value:'Selesai',child:Text('Tandai selesai'))])])));
+  Widget visitTile(Visit v,{bool compact=false})=>Card(margin:const EdgeInsets.only(bottom:9),child:Padding(padding:const EdgeInsets.all(13),child:Row(children:[Container(width:58,height:55,decoration:BoxDecoration(color:const Color(0xFFEAF1FF),borderRadius:BorderRadius.circular(11)),child:Center(child:Text(v.queue,style:const TextStyle(color:blue,fontWeight:FontWeight.bold,fontSize:15)))),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(v.patient,style:const TextStyle(fontWeight:FontWeight.bold)),Text('${v.clinic} • ${v.doctor}',style:const TextStyle(fontSize:11,color:Colors.Colors.blueGrey)),if(!compact)Text(v.date,style:const TextStyle(fontSize:11,color:Colors.Colors.blueGrey)),const SizedBox(height:4),statusChip(v.status)])),if(!compact&&role!='Pasien')PopupMenuButton<String>(onSelected:(s){setState(()=>v.status=s);},itemBuilder:(c)=>const [PopupMenuItem(value:'Terverifikasi',child:Text('Verifikasi kedatangan')),PopupMenuItem(value:'Selesai',child:Text('Tandai selesai'))])])));
 
-  Widget statusChip(String s){final c=s=='Selesai'?teal:s=='Terverifikasi'?Colors.orange:blueGrey;return Container(padding:const EdgeInsets.symmetric(horizontal:9,vertical:4),decoration:BoxDecoration(color:c.withOpacity(.10),borderRadius:BorderRadius.circular(20)),child:Text(s,style:TextStyle(color:c,fontSize:10,fontWeight:FontWeight.bold)));}
+  Widget statusChip(String s){final c=s=='Selesai'?teal:s=='Terverifikasi'?Colors.orange:Colors.blueGrey;return Container(padding:const EdgeInsets.symmetric(horizontal:9,vertical:4),decoration:BoxDecoration(color:c.withOpacity(.10),borderRadius:BorderRadius.circular(20)),child:Text(s,style:TextStyle(color:c,fontSize:10,fontWeight:FontWeight.bold)));}
 
-  Widget schedulePage()=>ListView(children:[heading('Poli & Jadwal Dokter','Jadwal praktik simulasi Rumah Sakit X.'),...clinics.map((c)=>pad(Card(child:ListTile(leading:const CircleAvatar(backgroundColor:Color(0xFFEAF1FF),child:Icon(Icons.medical_services_outlined,color:blue)),title:Text(c.$1,style:const TextStyle(fontWeight:FontWeight.bold)),subtitle:Text('${c.$2}\n${c.$3} • ${c.$4}'),isThreeLine:true,trailing:Text('Kuota\n${c.$5}',textAlign:TextAlign.center,style:const TextStyle(fontWeight:FontWeight.bold,color:blue))))),const Padding(padding:EdgeInsets.all(16),child:Text('Jadwal ini hanya contoh dan harus dikonfirmasi dengan pihak rumah sakit.',style:TextStyle(fontSize:11,color:Colors.blueGrey)))]);
+  Widget schedulePage() => ListView(
+    children: [
+      heading('Poli & Jadwal Dokter', 'Jadwal praktik simulasi Rumah Sakit X.'),
+      ...clinics.map((c) => Padding(
+        padding: const EdgeInsets.all(16),
+        child: Card(
+          child: ListTile(
+            leading: const CircleAvatar(
+              backgroundColor: Color(0xFFEAF1FF),
+              child: Icon(Icons.medical_services_outlined, color: blue),
+            ),
+            title: Text(c.$1, style: const TextStyle(fontWeight: FontWeight.bold)),
+            subtitle: Text('${c.$2}\\n${c.$3} • ${c.$4}'),
+            isThreeLine: true,
+            trailing: Text(
+              'Kuota\\n${c.$5}',
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontWeight: FontWeight.bold, color: blue),
+            ),
+          ),
+        ),
+      )),
+      const Padding(
+        padding: EdgeInsets.all(16),
+        child: Text(
+          'Jadwal ini hanya contoh dan harus dikonfirmasi dengan pihak rumah sakit.',
+          style: TextStyle(fontSize: 11, color: Colors.blueGrey),
+        ),
+      ),
+    ],
+  );
 
   Widget reportPage()=>ListView(children:[heading('Laporan Administrasi','Ringkasan kunjungan dalam prototype.'),pad(GridView.count(crossAxisCount:2,shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),childAspectRatio:1.55,children:[stat('Total Kunjungan','${visits.length}',Icons.assignment,blue),stat('Menunggu','${visits.where((v)=>v.status=='Menunggu').length}',Icons.hourglass_empty,Colors.orange),stat('Terverifikasi','${visits.where((v)=>v.status=='Terverifikasi').length}',Icons.verified,teal),stat('Selesai','${visits.where((v)=>v.status=='Selesai').length}',Icons.check_circle,teal)])),pad(const Card(child:Padding(padding:EdgeInsets.all(16),child:Text('Data laporan bersifat sementara dan hanya tersimpan selama aplikasi berjalan. Prototype belum menggunakan server atau database bersama.'))))]);
 
